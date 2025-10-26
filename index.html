@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Younès Hanif - CV Interactif</title>
+	<link rel="icon" type="image/png" href="YH.png">
+    <style>
+        :root {
+            /* Mode clair */
+            --bg-primary: #fafafa;
+            --bg-secondary: #ffffff;
+            --bg-header: linear-gradient(135deg, #2c2c2c 0%, #3a3a3a 100%);
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #6b6b6b;
+            --text-header: #f5f3f0;
+            --accent-primary: #8b7355;
+            --accent-secondary: #a68b5b;
+            --border-color: #e5e5e5;
+            --shadow-light: rgba(0, 0, 0, 0.05);
+            --shadow-medium: rgba(0, 0, 0, 0.08);
+            --shadow-heavy: rgba(0, 0, 0, 0.12);
+            --card-bg: #ffffff;
+            --skill-bg: linear-gradient(135deg, #f8f8f8, #f0f0f0);
+            --skill-border: #e8e8e8;
+            --competences-bg: linear-gradient(135deg, #f5f5f5, #eeeeee);
+        }
+
+        [data-theme="dark"] {
+            /* Mode sombre */
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #1a1a1a;
+            --bg-header: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            --text-primary: #e5e5e5;
+            --text-secondary: #c0c0c0;
+            --text-muted: #9a9a9a;
+            --text-header: #f5f3f0;
+            --accent-primary: #8b7355;
+            --accent-secondary: #a68b5b;
+            --border-color: #3a3a3a;
+            --shadow-light: rgba(0, 0, 0, 0.2);
+            --shadow-medium: rgba(0, 0, 0, 0.3);
+            --shadow-heavy: rgba(0, 0, 0, 0.4);
+            --card-bg: #1e1e1e;
+            --skill-bg: linear-gradient(135deg, #252525, #2a2a2a);
+            --skill-border: #404040;
+            --competences-bg: linear-gradient(135deg, #222222, #2a2a2a);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Baskerville', serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-primary);
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--shadow-medium);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            font-size: 20px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-primary);
+            color: var(--text-header);
+            transform: scale(1.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 25px;
+        }
+
+        .header {
+            background: var(--bg-header);
+            border-radius: 0;
+            padding: 0;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            min-height: 300px;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-primary));
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .profile-photo {
+            width: 250px;
+            height: 100%;
+            object-fit: cover;
+            border-right: 3px solid var(--accent-primary);
+            flex-shrink: 0;
+        }
+
+        .header-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 40px;
+        }
+
+        .name {
+            font-size: 2.2em;
+            font-weight: 300;
+            margin-bottom: 12px;
+            color: var(--text-header);
+            letter-spacing: 1.5px;
+        }
+
+        .title {
+            font-size: 1.1em;
+            color: var(--accent-secondary);
+            margin-bottom: 25px;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-header);
+            font-size: 0.95em;
+            padding: 10px 18px;
+            background: rgba(139, 115, 85, 0.15);
+            border-radius: 0;
+            border: 1px solid rgba(139, 115, 85, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .contact-item:hover {
+            background: rgba(139, 115, 85, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            color: var(--accent-secondary);
+            font-size: 16px;
+        }
+
+        .about-section {
+            background: var(--card-bg);
+            border-radius: 0;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 6px 20px var(--shadow-light);
+            border-left: 4px solid var(--accent-primary);
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent-primary);
+        }
+
+        .about-text {
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            text-align: justify;
+            font-style: italic;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .experience-card {
+            background: var(--card-bg);
+            border-radius: 0;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px var(--shadow-light);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-left: 4px solid var(--border-color);
+            position: relative;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            transform-origin: bottom;
+        }
+
+        .experience-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px var(--shadow-medium);
+        }
+
+        .card-header {
+            padding: 30px 35px;
+            background: var(--bg-header);
+            color: var(--text-header);
+            position: relative;
+        }
+
+        .card-header::after {
+            content: '▼';
+            position: absolute;
+            right: 35px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: transform 0.3s ease;
+            font-size: 14px;
+            color: var(--accent-secondary);
+        }
+
+        .experience-card.expanded .card-header::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .job-title {
+            font-size: 1.3em;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-header);
+            letter-spacing: 0.3px;
+        }
+
+        .company {
+            font-size: 1.05em;
+            color: var(--accent-secondary);
+            margin-bottom: 6px;
+            font-weight: 400;
+        }
+
+        .period {
+            font-size: 0.9em;
+            color: #cccccc;
+            font-style: italic;
+        }
+
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .card-content.expanded {
+            max-height: none;
+            overflow: visible;
+        }
+
+        .card-details {
+            padding: 35px;
+            background: var(--card-bg);
+        }
+
+        .mission-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+            font-size: 1.05em;
+        }
+
+        .responsibilities {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .responsibilities li {
+            padding: 6px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .responsibilities li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-size: 14px;
+            top: 8px;
+        }
+
+        .competences-dev {
+            background: var(--competences-bg);
+            padding: 18px 22px;
+            border-radius: 0;
+            border-left: 3px solid var(--accent-primary);
+            margin-top: 18px;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .sidebar-card {
+            background: var(--card-bg);
+            border-radius: 0;
+            padding: 30px 25px;
+            box-shadow: 0 4px 15px var(--shadow-light);
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .sidebar-title {
+            font-size: 1.3em;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            letter-spacing: 0.3px;
+            position: relative;
+        }
+
+        .sidebar-title::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 35px;
+            height: 2px;
+            background: var(--accent-primary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .skill-item {
+            background: var(--skill-bg);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 0;
+            font-size: 0.9em;
+            border-left: 3px solid var(--skill-border);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .skill-item:hover {
+            border-left-color: var(--accent-primary);
+            transform: translateX(3px);
+        }
+
+        .languages-list {
+            list-style: none;
+            margin-top: 18px;
+        }
+
+        .languages-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-secondary);
+        }
+
+        .languages-list li:last-child {
+            border-bottom: none;
+        }
+
+        .level {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 0;
+            font-size: 0.8em;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(139, 115, 85, 0.3);
+            min-width: 50px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        .hobbies-list {
+            list-style: none;
+            margin-top: 18px;
+        }
+
+        .hobbies-list li {
+            padding: 10px 0;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .hobbies-list li::before {
+            content: '◦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-size: 16px;
+            top: 10px;
+        }
+
+        .hobbies-list li:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .profile-photo {
+                width: 100%;
+                height: 200px;
+                border-right: none;
+                border-bottom: 3px solid var(--accent-primary);
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .about-section, .sidebar-card, .card-details {
+                padding: 25px 20px;
+            }
+
+            .card-header {
+                padding: 25px 20px;
+            }
+
+            .theme-toggle {
+                top: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        .floating-action {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-primary);
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-primary);
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--shadow-medium);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .floating-action:hover {
+            background: var(--accent-primary);
+            color: var(--text-header);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 115, 85, 0.4);
+        }
+
+        /* Animation d'entrée */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <!-- Icône mode clair (lune) -->
+        <svg id="light-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: block;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        
+        <!-- Icône mode sombre (soleil) -->
+        <svg id="dark-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+    </div>
+
+    <div class="container">
+        <header class="header fade-in">
+            <img src="image.jpeg" alt="Younès Hanif" class="profile-photo">
+            <div class="header-content">
+                <h1 class="name">YOUNÈS HANIF</h1>
+                <p class="title">Gestionnaire et coordinateur administratif</p>
+                <div class="contact-info">
+                    <a href="mailto:younes.hanif7@gmail.com" class="contact-item">
+                        <span class="contact-icon">✉</span>
+                        <span>younes.hanif7@gmail.com</span>
+                    </a>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>Région parisienne, France</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="about-section fade-in stagger-1">
+            <h2 class="section-title">À propos de moi</h2>
+            <p class="about-text">
+                Passionné par le droit et la gestion, je me distingue par une capacité à conjuguer finesse d'analyse et pragmatisme, 
+                sublimé par une fibre commerciale innée qui me permet d'exceller dans l'art de la négociation.
+            </p>
+        </section>
+
+        <div class="main-content">
+            <section>
+                <h2 class="section-title">Expériences professionnelles</h2>
+                
+                <div class="experience-card fade-in stagger-2" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <h3 class="job-title">Gestionnaire et coordinateur - Cabinet du préfet</h3>
+                        <p class="company">Préfecture de la Seine-Saint-Denis</p>
+                        <p class="period">Mars 2024 - Présent</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-details">
+                            <h4 style="color: var(--accent-primary); font-size: 1.3em; margin-bottom: 20px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--accent-primary); padding-bottom: 10px;">Coordination interservices et gestion de projets</h4>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Pilotage opérationnel CODAF (Comité Opérationnel Départemental Anti-Fraude)</h5>
+                            <div style="margin-bottom: 15px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Coordination interinstitutionnelle multi-partenaires</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Animation de réunions stratégiques (préfecture, parquet, forces de l'ordre, services fiscaux)</li>
+                                    <li>Stakeholder management avec 15+ organismes partenaires</li>
+                                    <li>Gestion de projets transversaux à échéance critique</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Organisation et suivi d'opérations terrain</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Planification d'opérations coordonnées inter-services</li>
+                                    <li>Élaboration de rétroplannings pour contrôles de grande ampleur</li>
+                                    <li>Suivi post-opérationnel et reporting (bilans, statistiques)</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Pilotage par la donnée et tableaux de bord</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Suivi de 6 tableaux de pilotage statistiques</li>
+                                    <li>Analyse de données et indicateurs de performance (KPI)</li>
+                                    <li>Process improvement et optimisation des workflows</li>
+                                </ul>
+                            </div>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Représentation institutionnelle et communication</h5>
+                            <div style="margin-bottom: 20px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Représentation autonome du cabinet préfectoral</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Participation aux assemblées plénières (préfet, procureur, services d'État)</li>
+                                    <li>Participation aux assemblées restreintes (partenaires direct)</li>
+                                    <li>Représentation lors de réunions de coordination et contrôles sur site</li>
+                                    <li>Gestion logistique (visioconférences, supports techniques)</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Rédaction et diffusion institutionnelle</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Création d'éléments de langage pour réunions préfectorales</li>
+                                    <li>Diffusion mensuelle de statistiques aux élus des 40 communes du département</li>
+									<li>Diffusion mensuelle de statistiques aux 3 sous-préfets du département</li>
+                                    <li>Rédaction de comptes-rendus officiels et notes d'arbitrage</li>
+                                </ul>
+                            </div>
+                            
+                            <hr style="border: none; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-primary), transparent); margin: 30px 0;">
+                            
+                            <h4 style="color: var(--accent-primary); font-size: 1.3em; margin-bottom: 20px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--accent-primary); padding-bottom: 10px;">Sécurité publique et police administrative</h4>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Coordination sécuritaire territoriale</h5>
+                            <div style="margin-bottom: 15px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Chef de file sécurité intérieure</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Organisation des dispositifs de sécurisation (40 établissements scolaires signalés)</li>
+                                    <li>Préparation et diffusion d'alertes préfectorales (dispositif STOP RIXE)</li>
+                                    <li>Coordination renforcée JO Paris 2024 (compliance événementiel)</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Application du pouvoir de police administrative</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Instruction de mesures de police administrative (fermetures, sanctions)</li>
+                                    <li>Gestion de procédures contradictoires et contentieux administratif</li>
+                                    <li>Suivi des référés et recours au fond (taux de succès 100%)</li>
+                                </ul>
+                            </div>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Lutte contre l'économie illégale et compliance</h5>
+                            <div style="margin-bottom: 20px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Opérations de contrôle</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Coordination des contrôles multi-services (police, douanes, URSSAF, DRIETS)</li>
+                                    <li>Partenariat opérationnel quotidien (DTSP, DDPP, CNAPS, ULII)</li>
+                                    <li>Coordination des descentes et opérations terrain</li>
+                                    <li>Application du code de la santé publique, du travail et de la sécurité intérieure</li>
+                                    <li>Détection et sanction administrative (travail illégal, troubles à l'ordre public, infractions pénales - art. L.3332-15 CSP)</li>
+                                    <li>Interface privilégiée avec les services de renseignements</li>
+                                </ul>
+                            </div>
+                            <h4 style="color: var(--accent-primary); font-size: 1.3em; margin-bottom: 20px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--accent-primary); padding-bottom: 10px;">Traitement de dossiers sensibles et renseignements</h4>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Analyse et gestion de données confidentielles</h5>
+                            <div style="margin-bottom: 15px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Renseignements sensibles</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Traitement de "notes blanches" (DGSI, Police judiciaire, Gendarmerie)</li>
+                                    <li>Accès à des bases de données protégées (FPR, TAJ)</li>
+                                    <li>Respect strict des procédures RGPD et confidentialité</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Gestion des soins psychiatriques sous contrainte (SDRE)</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Traitement des hospitalisations d'office (Soins sur Décision du Représentant de l'État)</li>
+                                    <li>Coordination avec établissements psychiatriques spécialisés (EPS)</li>
+                                    <li>Gestion des admissions, transferts et levées de mesures</li>
+                                </ul>
+                            </div>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Traitement des sollicitations gouvernementales</h5>
+                            <div style="margin-bottom: 20px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Interface institutionnelle de haut niveau</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Gestion des demandes cabinet présidentiel et ministères</li>
+                                    <li>Traitement des sollicitations d'élus et signalements publics</li>
+                                    <li>Rédaction de réponses officielles et articles 40 CPP</li>
+                                </ul>
+                            </div>
+                            
+                            <hr style="border: none; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-primary), transparent); margin: 30px 0;">
+                            
+                            <h4 style="color: var(--accent-primary); font-size: 1.3em; margin-bottom: 20px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--accent-primary); padding-bottom: 10px;">Analyse économique et négociation</h4>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Évaluation financière</h5>
+                            <div style="margin-bottom: 15px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Analyse économique approfondie</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Analyse des documents financiers et comptables des entreprises contrôlées</li>
+                                    <li>Évaluation d'impact et calibrage des sanctions</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Négociation et médiation</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Dialogue avec conseils juridiques et représentants d'entreprises</li>
+                                    <li>Médiation dans le cadre des procédures contradictoires</li>
+                                </ul>
+                            </div>
+                            
+                            <hr style="border: none; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-primary), transparent); margin: 30px 0;">
+                            
+                            <h4 style="color: var(--accent-primary); font-size: 1.3em; margin-bottom: 20px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--accent-primary); padding-bottom: 10px;">Gestion réglementaire et conformité</h4>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Administration des débits de boissons</h5>
+                            <div style="margin-bottom: 15px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Instruction administrative spécialisée</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Traitement des transferts de Licence IV (démarches-simplifiées)</li>
+                                    <li>Instruction des demandes de dérogation de fermeture tardive</li>
+                                    <li>Veille réglementaire et mise à jour des procédures</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Support juridique</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">                                    
+                                    <li>Veille juridique sur arrêtés municipaux et préfectoraux (sollicitations état-major et communes)</li>
+                                </ul>
+                            </div>
+                            
+                            <hr style="border: none; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-primary), transparent); margin: 30px 0;">
+                            
+                            <h4 style="color: var(--accent-primary); font-size: 1.3em; margin-bottom: 20px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--accent-primary); padding-bottom: 10px;">Innovation numérique et automatisation</h4>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Développement et déploiement d'outils digitaux</h5>
+                            <div style="margin-bottom: 15px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Conception d'une solution web automatisée</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Développement d'un site web local (HTML/CSS, programmation from scratch)</li>
+                                    <li>Automatisation du processus de diffusion mensuelle des statistiques départementales</li>
+                                    <li><strong>ROI exceptionnel : Réduction du temps de traitement de 96% (4h30 → 12min)</strong></li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Maîtrise de l'Intelligence Artificielle</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Utilisation d'IA générative et agentique pour optimisation des tâches</li>
+                                    <li>Intégration d'outils d'automatisation (Zapier, Make) et workflows personnalisés</li>
+                                    <li>Innovation continue et amélioration des processus</li>
+                                </ul>
+                            </div>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Management et transfert de compétences</h5>
+                            <div style="margin-bottom: 20px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Encadrement et formation</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Formation d'un agent et de deux stagiaires</li>
+                                    <li>Création de documentation technique et guides utilisateurs</li>
+                                    <li>Accompagnement de la hiérarchie sur outils numériques développés</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="competences-dev" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: white; padding: 25px; border-radius: 0; margin-top: 30px; box-shadow: 0 8px 25px rgba(139, 115, 85, 0.3);">
+                                <h5 style="color: white; font-size: 1.2em; margin-bottom: 18px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                                        <path d="M3 3v18h18"/>
+                                        <path d="m19 9-5 5-4-4-3 3"/>
+                                        <circle cx="21" cy="9" r="2"/>
+                                        <circle cx="16" cy="14" r="2"/>
+                                        <circle cx="12" cy="10" r="2"/>
+                                        <circle cx="9" cy="13" r="2"/>
+                                    </svg>
+                                    Résultats quantifiés
+                                </h5>
+                                <ul style="list-style: none; margin: 0; padding: 0;">
+                                    <li style="margin-bottom: 10px; font-size: 0.95em;">• <strong>96% de réduction</strong> du temps de traitement des statistiques départementales</li>
+                                    <li style="margin-bottom: 10px; font-size: 0.95em;">• <strong>40 communes</strong> dans le périmètre de coordination sécuritaire</li>
+                                    <li style="margin-bottom: 10px; font-size: 0.95em;">• <strong>6 tableaux de pilotage</strong> et maintenus régulièrement</li>
+                                    <li style="font-size: 0.95em;">• <strong>15+ partenaires institutionnels</strong> coordonnés régulièrement</li>
+                                    <li style="margin-bottom: 10px; font-size: 0.95em;">• <strong>100% de taux de succès</strong> dans les procédures contentieuses</li>
+                                    <li style="font-size: 0.95em;">• <strong>3 agents formés</strong> sur les outils et méthodes développés</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-card fade-in stagger-3" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <h3 class="job-title">Négociateur immobilier indépendant</h3>
+                        <p class="company">Propriétés-privées</p>
+                        <p class="period">Août 2023 - Janvier 2024</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-details">
+                            <p class="mission-title">Missions principales :</p>
+                            <ul class="responsibilities">
+                                <li>Accompagnement sur-mesure des clients dans leurs projets immobiliers</li>
+                                <li>Démarchage physique et prospection commerciale</li>
+                                <li>Missions de pige et développement de portefeuille clients</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-card fade-in stagger-4" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <h3 class="job-title">Gestionnaire - Bureau du droit d'asile</h3>
+                        <p class="company">Préfecture de la Seine-Maritime</p>
+                        <p class="period">Septembre 2022 - Décembre 2023</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-details">
+                            <h4 style="color: var(--accent-primary); font-size: 1.3em; margin-bottom: 20px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--accent-primary); padding-bottom: 10px;">Instruction et gestion des demandes d'asile</h4>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Accueil et accompagnement personnalisé</h5>
+                            <div style="margin-bottom: 15px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Accueil physique et traduction</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Accueil physique et accompagnement personnalisé des demandeurs d'asile, y compris des mineurs isolés</li>
+                                    <li>Traduction pour les arabophones</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Instruction complète des dossiers</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Enregistrement et vérification d'identité par empreinte biométrique via Visabio / Eurodac</li>
+                                    <li>Application du règlement Dublin</li>
+                                </ul>
+                            </div>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Rédaction d'actes administratifs et contentieux</h5>
+                            <div style="margin-bottom: 15px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Actes administratifs</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Rédaction d'obligations de quitter le territoire (OQTF avec ou sans délai)</li>
+                                    <li>Refus de prise en charge en cas de fraude avérée</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Contentieux et procédures juridictionnelles</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Traitement des requêtes urgentes devant le tribunal administratif (OQTF sans délai)</li>
+                                    <li>Suivi juridictionnel et gestion des délais procéduraux</li>
+                                    <li>Rédaction de mémoires en défense pour les contentieux en première instance</li>
+                                    <li>Rédaction d'une requête en appel auprès de la Cour administrative d'appel</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Appui juridique spécialisé</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Recherche jurisprudentielle approfondie</li>
+                                </ul>
+                            </div>
+                            
+                            <hr style="border: none; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-primary), transparent); margin: 30px 0;">
+                            
+                            <h4 style="color: var(--accent-primary); font-size: 1.3em; margin-bottom: 20px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--accent-primary); padding-bottom: 10px;">Coordination partenariale</h4>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Relations institutionnelles</h5>
+                            <div style="margin-bottom: 15px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Organismes officiels</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Relations suivies avec l'OFPRA, la CNDA et les préfectures d'autres départements</li>
+                                    <li>Transferts de dossiers et compléments d'information</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Acteurs sociaux et associatifs</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Collaboration étroite avec France Terre d'Asile et autres acteurs sociaux</li>
+                                    <li>Coordination avec CADA, SPADA, OFII pour le suivi et l'accompagnement des demandeurs</li>
+                                </ul>
+                            </div>
+                            
+                            <hr style="border: none; height: 2px; background: linear-gradient(90deg, transparent, var(--accent-primary), transparent); margin: 30px 0;">
+                            
+                            <h4 style="color: var(--accent-primary); font-size: 1.3em; margin-bottom: 20px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--accent-primary); padding-bottom: 10px;">Formation et outils spécialisés</h4>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Formation complémentaire</h5>
+                            <div style="margin-bottom: 15px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Formation spécialisée</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Formation spécialisée sur la reconnaissance des faux documents d'identité, dispensée par des douaniers britanniques au port de Dieppe</li>
+                                </ul>
+                            </div>
+                            
+                            <h5 style="color: var(--text-primary); font-size: 1.05em; margin: 20px 0 12px 0; font-weight: 600; background: var(--skill-bg); padding: 8px 12px; border-radius: 0; border-left: 4px solid var(--accent-secondary);">Outils et compétences techniques</h5>
+                            <div style="margin-bottom: 20px;">
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin-bottom: 8px; font-size: 0.95em;">Logiciels métier</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>AGDREF, SI AEF, Visabio, Eurodac</li>
+                                    <li>Suivi administratif via tableaux Excel dédiés (suivi des décisions, procédures Dublin, recours)</li>
+                                </ul>
+                                
+                                <p style="font-weight: 600; color: var(--accent-secondary); margin: 12px 0 8px 0; font-size: 0.95em;">Compétences juridiques et administratives</p>
+                                <ul class="responsibilities" style="margin-left: 15px;">
+                                    <li>Compétences en droit des étrangers et rédaction administrative</li>
+                                    <li>Gestion de dossiers sensibles en autonomie</li>
+                                    <li>Capacité à gérer des situations juridico-administratives complexes avec discernement et précision</li>
+                                </ul>
+                                <div class="competences-dev" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: white; padding: 25px; border-radius: 0; margin-top: 30px; box-shadow: 0 8px 25px rgba(139, 115, 85, 0.3);">
+                                    <h5 style="color: white; font-size: 1.2em; margin-bottom: 18px; font-weight: 600; text-align: center; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                                            <path d="M3 3v18h18"/>
+                                            <path d="m19 9-5 5-4-4-3 3"/>
+                                            <circle cx="21" cy="9" r="2"/>
+                                            <circle cx="16" cy="14" r="2"/>
+                                            <circle cx="12" cy="10" r="2"/>
+                                            <circle cx="9" cy="13" r="2"/>
+                                        </svg>
+                                        Résultats quantifiés
+                                    </h5>
+                                    <ul style="list-style: none; margin: 0; padding: 0;">
+                                        <li style="margin-bottom: 10px; font-size: 0.95em;">• <strong>100%+ de taux de succès</strong> dans les procédures contentieuses</li>
+                                        <li style="margin-bottom: 10px; font-size: 0.95em;">• <strong>Traduction simultanée</strong> pour arabophones (gain de temps et d'efficacité)</li>
+                                        <li style="font-size: 0.95em;">• <strong>Coordination multi-partenaires</strong> (OFPRA, CNDA, associations, préfectures)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-card fade-in stagger-5" onclick="toggleCard(this)">
+                    <div class="card-header">
+                        <h3 class="job-title">Marketeur digital</h3>
+                        <p class="company">Freelance</p>
+                        <p class="period">2021 - 2023</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-details">
+                            <p class="mission-title">Missions principales :</p>
+                            <ul class="responsibilities">
+                                <li>Création et gestion complète de campagnes e-mailing</li>
+                                <li>Ciblage précis des audiences et segmentation</li>
+                                <li>Rédaction de contenus engageants et persuasifs</li>
+                                <li>Optimisation des taux d'ouverture et de conversion</li>
+                                <li>Gestion et maintenance des bases de données clients</li>
+                                <li>Réalisation de campagnes publicitaires Facebook Ads</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <div class="sidebar-card fade-in stagger-6">
+                    <h3 class="sidebar-title">Compétences</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">Esprit critique</div>
+                        <div class="skill-item">Veille juridique</div>
+                        <div class="skill-item">Contentieux</div>
+                        <div class="skill-item">Créativité</div>
+                        <div class="skill-item">Communication</div>
+                        <div class="skill-item">Marketing digital</div>
+                        <div class="skill-item">Gestion de projet</div>
+                        <div class="skill-item">Négociation</div>
+                        <div class="skill-item">Proactif</div>
+                        <div class="skill-item">Adaptabilité</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card fade-in stagger-6">
+                    <h3 class="sidebar-title">Langues</h3>
+                    <ul class="languages-list">
+                        <li>
+                            <span>Français</span>
+                            <span class="level">Natif</span>
+                        </li>
+                        <li>
+                            <span>Anglais</span>
+                            <span class="level">B2</span>
+                        </li>
+                        <li>
+                            <span>Dialecte maghrébin</span>
+                            <span class="level">Natif</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card fade-in stagger-6">
+                    <h3 class="sidebar-title">Loisirs</h3>
+                    <ul class="hobbies-list">
+                        <li>Écriture créative</li>
+                        <li>Lecture approfondie</li>
+                        <li>Activité sportive</li>
+                        <li>Programmation</li>
+						<li>IA</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <div class="floating-action" onclick="scrollToTop()">
+        ↑
+    </div>
+
+    <script>
+        function toggleCard(card) {
+            const content = card.querySelector('.card-content');
+            const isExpanded = card.classList.contains('expanded');
+            
+            // Fermer toutes les autres cartes
+            document.querySelectorAll('.experience-card').forEach(c => {
+                if (c !== card) {
+                    c.classList.remove('expanded');
+                    c.querySelector('.card-content').classList.remove('expanded');
+                }
+            });
+            
+            // Toggle la carte actuelle
+            if (isExpanded) {
+                card.classList.remove('expanded');
+                content.classList.remove('expanded');
+            } else {
+                card.classList.add('expanded');
+                content.classList.add('expanded');
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const lightIcon = document.getElementById('light-icon');
+            const darkIcon = document.getElementById('dark-icon');
+            const currentTheme = body.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                body.removeAttribute('data-theme');
+                lightIcon.style.display = 'block';
+                darkIcon.style.display = 'none';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                lightIcon.style.display = 'none';
+                darkIcon.style.display = 'block';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Charger le thème sauvegardé
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const lightIcon = document.getElementById('light-icon');
+            const darkIcon = document.getElementById('dark-icon');
+            
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                lightIcon.style.display = 'none';
+                darkIcon.style.display = 'block';
+            } else {
+                lightIcon.style.display = 'block';
+                darkIcon.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
